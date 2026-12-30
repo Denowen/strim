@@ -1,0 +1,67 @@
+{
+  "name": "strim",
+  "version": "0.1.0",
+  "description": "Java / Spring Boot stack trace noise collapser — 100% client-side web app & zero-dependency CLI.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Denowen",
+  "homepage": "https://denowen.github.io/strim/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Denowen/strim.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Denowen/strim/issues"
+  },
+  "keywords": [
+    "java",
+    "spring-boot",
+    "spring",
+    "stack-trace",
+    "stacktrace",
+    "exception",
+    "cli",
+    "developer-tools",
+    "llm",
+    "token-saver",
+    "reactor",
+    "kotlin"
+  ],
+  "bin": {
+    "strim": "./dist/cli.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/core/index.d.ts",
+      "import": "./dist/core/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build:web": "vite build",
+    "build:cli": "node scripts/build-cli.mjs",
+    "build:types": "tsc -p tsconfig.build.json --emitDeclarationOnly",
+    "build": "npm run build:web && npm run build:cli && npm run build:types",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm test && npm run build"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "esbuild": "^0.28.2",
+    "happy-dom": "^21.0.4",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}
