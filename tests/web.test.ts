@@ -56,6 +56,7 @@ describe('strim web UI', () => {
     firstCollapsed.click();
     const expandedRow = root.querySelector('button.collapsed-row') as HTMLButtonElement;
     expect(expandedRow.getAttribute('aria-expanded')).toBe('true');
+    expect(document.activeElement).toBe(expandedRow);
 
     const beforeStrip = root.querySelector('.expanded-frames')?.textContent ?? '';
     expect(beforeStrip).toContain('~[');

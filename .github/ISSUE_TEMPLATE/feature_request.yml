@@ -1,0 +1,24 @@
+name: Feature request
+description: Suggest a new framework prefix, critical boundary rule, or feature
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Use Case
+      description: What friction or missing framework support are you running into?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Describe the feature, flag, or package prefix you'd like added.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Example Stack Trace Lines (optional)
+      description: Sanitized example frames help us add accurate tests.
+      render: java

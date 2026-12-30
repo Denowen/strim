@@ -369,11 +369,12 @@ export function mountApp(root: HTMLElement): void {
 
   modalCard.append(
     modalHeader,
-    el('p', 'modal-note', 'Zero runtime dependencies. Shares the exact same core parser as this web app:'),
-    makeSnippet('pbpaste | npx strim | pbcopy'),
-    makeSnippet('npx strim server.log --root-first --format markdown --stats'),
-    makeSnippet('npx strim app.log -p com.acme --mask-secrets'),
-    el('p', 'modal-note', 'PowerShell: Get-Clipboard | npx strim | Set-Clipboard'),
+    el('p', 'modal-note', 'Zero runtime dependencies. Shares the exact same core parser as this web app (npm link from source):'),
+    makeSnippet('git clone https://github.com/Denowen/strim.git && cd strim && npm ci && npm run build && npm link'),
+    makeSnippet('pbpaste | strim | pbcopy'),
+    makeSnippet('strim server.log --root-first --format markdown --stats'),
+    makeSnippet('strim app.log -p com.acme --mask-secrets'),
+    el('p', 'modal-note', 'PowerShell: Get-Clipboard | strim | Set-Clipboard (npm package publish planned)'),
   );
   modalBackdrop.appendChild(modalCard);
 
@@ -468,6 +469,7 @@ export function mountApp(root: HTMLElement): void {
 
     const btn = el('button', 'collapsed-row');
     btn.type = 'button';
+    btn.dataset.collapsedId = line.id;
     btn.setAttribute('aria-expanded', String(isExpanded));
 
     const chevron = el('span', 'collapsed-chevron', '▸');
@@ -481,6 +483,10 @@ export function mountApp(root: HTMLElement): void {
         state.expandedIds.add(line.id);
       }
       renderOutputOnly();
+      const restored = outputViewer.querySelector<HTMLButtonElement>(
+        `button.collapsed-row[data-collapsed-id="${line.id}"]`,
+      );
+      restored?.focus();
     });
 
     frag.appendChild(btn);

@@ -67,18 +67,28 @@ Caused by: org.postgresql.util.PSQLException: ERROR: duplicate key value violate
 
 ## CLI Usage
 
+Install from source and link globally *(npm package publishing is planned)*:
+
+```bash
+git clone https://github.com/Denowen/strim.git
+cd strim
+npm ci && npm run build && npm link
+```
+
+Then pipe stack traces or pass a log file directly:
+
 ```bash
 # Pipe from clipboard (macOS)
-pbpaste | npx strim | pbcopy
+pbpaste | strim | pbcopy
 
 # Pipe from clipboard (Windows PowerShell)
-Get-Clipboard | npx strim | Set-Clipboard
+Get-Clipboard | strim | Set-Clipboard
 
 # Read from a file with root cause first, markdown output, and stats on stderr
-npx strim server.log --root-first --format markdown --stats
+strim server.log --root-first --format markdown --stats
 
 # Focus on specific package(s) and mask detected secrets
-npx strim app.log -p com.acme,io.shared -m
+strim app.log -p com.acme,io.shared -m
 ```
 
 ### CLI Options
